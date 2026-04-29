@@ -219,14 +219,20 @@ button:disabled { opacity: 0.4; cursor: not-allowed }
   position: relative;
 }
 
-.array-cell.state-default { background: var(--surface2); }
-.array-cell.state-comparing { background: rgba(245,158,11,0.2); border-color: var(--comparing); transform: translateY(-4px) }
-.array-cell.state-swapping { background: rgba(168,85,247,0.2); border-color: var(--pivot); transform: translateY(-4px) }
-.array-cell.state-pivot { background: rgba(168,85,247,0.25); border-color: var(--pivot) }
-.array-cell.state-sorted { background: rgba(59,130,246,0.2); border-color: var(--sorted) }
-.array-cell.state-found { background: rgba(34,197,94,0.2); border-color: var(--correct); transform: translateY(-4px) }
-.array-cell.state-visiting { background: rgba(245,158,11,0.2); border-color: var(--comparing) }
-.array-cell.state-visited { background: rgba(107,114,128,0.15); border-color: var(--visited); color: var(--text-muted) }
+.array-cell.role-default { background: var(--surface2); }
+.array-cell.role-active { background: rgba(124,109,255,0.18); border-color: var(--accent) }
+.array-cell.role-comparing { background: rgba(245,158,11,0.2); border-color: var(--comparing); transform: translateY(-4px) }
+.array-cell.role-swapping { background: rgba(168,85,247,0.2); border-color: var(--pivot); transform: translateY(-6px) }
+.array-cell.role-pivot { background: rgba(168,85,247,0.25); border-color: var(--pivot) }
+.array-cell.role-sorted { background: rgba(59,130,246,0.2); border-color: var(--sorted) }
+.array-cell.role-found { background: rgba(34,197,94,0.2); border-color: var(--correct); transform: translateY(-4px) }
+.array-cell.role-target { background: rgba(34,197,94,0.1); border-color: var(--correct) }
+.array-cell.role-visited { background: rgba(107,114,128,0.15); border-color: var(--visited); color: var(--text-muted) }
+.array-cell.role-frontier { background: rgba(96,165,250,0.2); border-color: var(--frontier) }
+.array-cell.role-path { background: rgba(34,197,94,0.2); border-color: var(--correct) }
+.array-cell.role-current { background: rgba(124,109,255,0.25); border-color: var(--accent); transform: translateY(-4px) }
+.array-cell.role-insert { background: rgba(245,158,11,0.2); border-color: var(--comparing) }
+.array-cell.out-of-range { opacity: 0.3 }
 
 .cell-value { font-size: 1.1rem }
 .cell-label { font-size: 0.65rem; color: var(--text-muted) }
@@ -261,11 +267,8 @@ button:disabled { opacity: 0.4; cursor: not-allowed }
 }
 
 .graph-edge {
-  stroke: var(--border);
   transition: stroke 0.2s;
 }
-
-.graph-edge.highlighted { stroke: var(--accent) }
 
 .graph-node {
   transition: fill 0.25s, stroke 0.25s;
@@ -273,11 +276,21 @@ button:disabled { opacity: 0.4; cursor: not-allowed }
   stroke-width: 1;
 }
 
-.graph-node.state-default { fill: var(--surface2) }
-.graph-node.state-frontier { fill: rgba(96,165,250,0.3); stroke: var(--frontier); stroke-width: 2 }
-.graph-node.state-visiting { fill: rgba(245,158,11,0.35); stroke: var(--comparing); stroke-width: 2 }
-.graph-node.state-visited { fill: rgba(107,114,128,0.3); stroke: var(--visited) }
-.graph-node.state-current { fill: rgba(124,109,255,0.4); stroke: var(--accent); stroke-width: 2 }
+.graph-node.role-default { fill: var(--surface2) }
+.graph-node.role-frontier { fill: rgba(96,165,250,0.3); stroke: var(--frontier); stroke-width: 2 }
+.graph-node.role-active { fill: rgba(245,158,11,0.35); stroke: var(--comparing); stroke-width: 2 }
+.graph-node.role-comparing { fill: rgba(245,158,11,0.35); stroke: var(--comparing); stroke-width: 2 }
+.graph-node.role-visited { fill: rgba(107,114,128,0.3); stroke: var(--visited) }
+.graph-node.role-current { fill: rgba(124,109,255,0.4); stroke: var(--accent); stroke-width: 2 }
+.graph-node.role-found { fill: rgba(34,197,94,0.4); stroke: var(--correct); stroke-width: 2 }
+.graph-node.role-path { fill: rgba(34,197,94,0.3); stroke: var(--correct) }
+
+.graph-edge.role-default { stroke: var(--border) }
+.graph-edge.role-traversed { stroke: var(--accent) }
+.graph-edge.role-tree { stroke: var(--correct) }
+
+.graph-distance { fill: var(--text-muted); font-style: italic }
+.frontier-label { fill: var(--text-muted) }
 
 .graph-node-label { fill: var(--text); font-weight: 700 }
 

@@ -1,9 +1,16 @@
 import type { AlgorithmAnimation, GraphNode, GraphEdge, Step } from "../types";
 
-interface GraphInput {
+export interface NodePosition {
+  x: number; // 0-100 percentage
+  y: number;
+}
+
+export interface GraphInput {
   nodes: string[];
   edges: [string, string][];
   startNode: string;
+  /** Optional layout coordinates for each node id. Used by the app adapter. */
+  layout?: Record<string, NodePosition>;
 }
 
 export function buildBFSAnimation(graph: GraphInput): AlgorithmAnimation {

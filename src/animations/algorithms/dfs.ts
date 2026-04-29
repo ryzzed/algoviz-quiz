@@ -1,10 +1,7 @@
 import type { AlgorithmAnimation, GraphNode, GraphEdge, Step } from "../types";
 
-interface GraphInput {
-  nodes: string[];
-  edges: [string, string][];
-  startNode: string;
-}
+import type { GraphInput } from "./bfs";
+export type { GraphInput };
 
 export function buildDFSAnimation(graph: GraphInput): AlgorithmAnimation {
   const steps: Step[] = [];
